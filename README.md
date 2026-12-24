@@ -1,22 +1,22 @@
 # Flesh Pact
 
-**EN.** Flesh Pact is a work-in-progress Godot 4 prototype of a two-player co-op turn-based card battler with shared health, action points, enemy intents and LAN multiplayer over ENet.
+**EN.** Flesh Pact is a work-in-progress Godot 4 prototype of a two-player co-op turn-based card battler with shared health, action points, skill cards, enemy intents and LAN multiplayer over ENet.
 
-**RU.** «Flesh Pact» — прототип кооперативного пошагового карточного баттлера для двух игроков на Godot 4. Репозиторий содержит текущую реализацию и игровой дизайн-документ.
+**RU.** «Flesh Pact» — прототип кооперативного пошагового карточного баттлера для двух игроков на Godot 4. В репозитории — текущая реализация и игровой дизайн-документ.
 
-## Что заложено в прототипе
+## Что уже есть
 
-- совместный бой двух игроков с общим здоровьем;
-- карты навыков, очки действий и общая фаза завершения хода;
-- последовательность из трёх боссов и синхронизация состояния между игроками;
-- сетевой режим через `ENetMultiplayerPeer` на порту `7777`;
-- отдельные слои `core/` и `ui_entities/` для игровой логики и интерфейса.
+- общие 100 HP и по 3 очка действия (ОД) у каждого игрока на ход;
+- 4 карты навыков: Cleave (6 урона), Guard (+6 щита), War Cry (+3 к следующей атаке), Mend (+10 HP);
+- три босса подряд: Goblin Chief, Iron Golem и Shadow Wyvern;
+- хост считает состояние боя и синхронизирует его между игроками;
+- сетевой режим через `ENetMultiplayerPeer` на UDP-порту `7777`.
 
-## Запуск
+## Как запустить матч
 
-1. Установите **Godot 4.7**.
-2. Импортируйте [`project.godot`](project.godot).
-3. Нажмите `F5`.
+1. Установите **Godot 4.7** и импортируйте [`project.godot`](project.godot).
+2. Один игрок нажимает **Host**.
+3. Второй игрок вводит IP хоста (например, адрес из Hamachi или Radmin VPN) и нажимает **Join** — бой начнётся автоматически.
 
 ## Документация
 
